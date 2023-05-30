@@ -56,10 +56,12 @@ const char* __tsan_default_suppressions()
       "called_from_lib:libuhd*\n"
       "called_from_lib:librte_eal*\n"
       "called_from_lib:librte_net_iavf*\n"
+      "called_from_lib:libyunsdr_ss*\n"
       // Races detected inside uninstrumented libraries. This may hide legit races if any of the libraries appear in the
       // backtrace.
       "race:libusb*\n"
-      "race:libuhd*\n";
+      "race:libuhd*\n"
+      "race:libyunsdr_ss*\n";
 }
 
 #ifdef __cplusplus

@@ -1,0 +1,77 @@
+ # This configuration has been tested on AMD Ryzen 7950X.
+
+cu_cp:
+  amf:
+    addr: 172.22.0.10
+    port: 38412
+    bind_addr: 172.22.0.1
+    supported_tracking_areas:
+      - tac: 1
+        plmn_list:
+          - plmn: "00101"
+            tai_slice_support_list:
+              - sst: 1
+
+
+ru_sdr:
+  device_driver: yunsdr                                         # The RF driver name.
+  #device_args: dev=pciex:0,format:float;auxdac1=1602;rx_ant=trx            # Optionally pass arguments to the selected RF driver.
+  #device_args: dev=pciex:0,format:float;auxdac1=1630;pa=enabled            # Optionally pass arguments to the selected RF driver.
+  device_args: dev=pciex:0,format:float;auxdac1=1696            # Optionally pass arguments to the selected RF driver.
+  clock: internal                                               # Specify the clock source used by the RF.
+  srate: 122.88                                                  # RF sample rate might need to be adjusted according to selected bandwidth.
+  tx_gain: 90                                                   # Transmit gain of the RF might need to adjusted to the given situation.
+  rx_gain: 60                                                   # Receive gain of the RF might need to adjusted to the given situation.
+  #time_alignment_calibration: -300
+
+cell_cfg:
+  dl_arfcn: 644628                                              # ARFCN of the downlink carrier (center frequency).
+  band: 78                                                      # The NR band.
+  channel_bandwidth_MHz: 100                                    # Bandwith in MHz. Number of PRBs will be automatically derived.
+  common_scs: 30                                                # Subcarrier spacing in kHz used for data.
+  plmn: "00101"                                                 # PLMN broadcasted by the gNB.
+  tac: 1                                                        # Tracking area code (needs to match the core configuration).
+  pci: 1                                                        # Physical cell ID.
+
+  tdd_ul_dl_cfg:
+    dl_ul_tx_period: 10
+    nof_dl_slots: 7
+    nof_dl_symbols: 10
+    nof_ul_slots: 2
+    nof_ul_symbols: 2
+
+  pdsch:
+    mcs_table: qam256
+  pusch:
+    mcs_table: qam256
+
+  nof_antennas_dl: 4
+  nof_antennas_ul: 1
+
+  ssb:
+    ssb_period: 20
+    ssb_block_power_dbm: -27
+
+expert_phy:
+  max_proc_delay: 2                              # Optional INT (5). Sets the maximum allowed DL processing delay in slots. Supported: [1 - 30].
+expert_execution:
+  threads:
+    upper_phy:
+      nof_pusch_decoder_threads: 1            # Optional UINT (1). Sets the number of threads used to encode PUSCH.
+      nof_ul_threads: 2                       # Optional UINT (1). Sets the number of upprt PHY threads to proccess uplink.
+      nof_dl_threads: 8                       # Optional UINT (1). Sets the number of upprt PHY threads to proccess downlin
+
+log:
+  filename: /tmp/gnb.log                                        # Path of the log file.
+  all_level: error                                              # Logging level applied to all layers.
+
+pcap:
+  mac_enable: false                                             # Set to true to enable MAC-layer PCAPs.
+  mac_filename: /tmp/gnb_mac.pcap                               # Path where the MAC PCAP is stored.
+  ngap_enable: false                                            # Set to true to enable NGAP PCAPs.
+  ngap_filename: /tmp/gnb_ngap.pcap                             # Path where the NGAP PCAP is stored.
+
+metrics:
+  enable_json_metrics: true
+  addr: 172.50.1.4  # Metrics-server IP
+  port: 55555       # Metrics-server Port

@@ -64,7 +64,7 @@ std::unique_ptr<radio_factory> create_dynamic_radio_factory();
 ///
 /// Ensure that the LD_LIBRARY_PATH environment variable includes the path where the dynamic libraries are located.
 ///
-/// \param[in] driver_name Selects the type of radio factory for example \e uhd or \e zmq.
+/// \param[in] driver_name Selects the type of radio factory for example \e uhd or \e zmq or \e yunsdr.
 /// \return A valid radio factory if the factory is successfully created, otherwise \c nullptr.
 std::unique_ptr<radio_factory> create_radio_factory(std::string driver_name);
 

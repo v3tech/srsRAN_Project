@@ -39,6 +39,12 @@ if (ZEROMQ_FOUND AND ENABLE_ZEROMQ)
     list(APPEND SRSGNB_RADIO_LIBRARIES srsran_radio_zmq)
 endif (ZEROMQ_FOUND AND ENABLE_ZEROMQ)
 
+if (YUNSDR_FOUND AND ENABLE_YUNSDR)
+    add_subdirectory(yunsdr)
+    list(APPEND SRSGNB_RADIO_DEFINITIONS -DENABLE_YUNSDR)
+    list(APPEND SRSGNB_RADIO_LIBRARIES srsran_radio_yunsdr)
+endif (YUNSDR_FOUND AND ENABLE_YUNSDR)
+
 add_definitions(${SRSGNB_RADIO_DEFINITIONS})
 target_link_libraries(srsran_radio ${SRSGNB_RADIO_LIBRARIES} srslog dl)
 
